@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Your Secret Santa 🎄</title>
+
+  <meta name="description"
+        content="Create your Secret Santa party, share the link, make wishlists and discover your Secret Santa.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f8f3e8;
+      color: #183c2d;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Snow */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -20px;
+      color: white;
+      font-size: 18px;
+      animation: snowfall linear infinite;
+      opacity: 0.8;
+    }
+
+    .snow span:nth-child(1) { left: 8%; animation-duration: 8s; }
+    .snow span:nth-child(2) { left: 20%; animation-duration: 11s; }
+    .snow span:nth-child(3) { left: 35%; animation-duration: 7s; }
+    .snow span:nth-child(4) { left: 50%; animation-duration: 10s; }
+    .snow span:nth-child(5) { left: 65%; animation-duration: 8s; }
+    .snow span:nth-child(6) { left: 78%; animation-duration: 12s; }
+    .snow span:nth-child(7) { left: 90%; animation-duration: 9s; }
+
+    @keyframes snowfall {
+      from {
+        transform: translateY(-20px) rotate(0deg);
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    header {
+      text-align: center;
+      padding: 55px 20px 30px;
+      position: relative;
+    }
+
+    .bells {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 8vw, 72px);
+      color: #7b1725;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #496653;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .gold-line {
+      width: 100px;
+      height: 3px;
+      background: #c49a3a;
+      margin: 22px auto;
+      border-radius: 5px;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: auto;
+      padding-bottom: 70px;
+    }
+
+    .hero-card {
+      background: #fffdf7;
+      border: 1px solid #e5d6b7;
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 12px 35px rgba(35, 54, 43, 0.09);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-card h2 {
+      color: #183c2d;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: #647468;
+      line-height: 1.6;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 14px 25px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary {
+      background: #7b1725;
+      color: white;
+    }
+
+    .secondary {
+      background: #183c2d;
+      color: white;
+    }
+
+    .gold {
+      background: #c49a3a;
+      color: white;
+    }
+
+    .outline {
+      background: transparent;
+      color: #7b1725;
+      border: 1px solid #7b1725;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      background: #fffdf7;
+      border: 1px solid #e5d6b7;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 7px 20px rgba(35, 54, 43, 0.06);
+    }
+
+    .feature .icon {
+      font-size: 38px;
+      margin-bottom: 13px;
+    }
+
+    .feature h3 {
+      color: #7b1725;
+      margin-bottom: 9px;
+      font-size: 21px;
+    }
+
+    .feature p {
+      color: #68756c;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .party-section {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .party-card {
+      background: #fffdf7;
+      border-radius: 24px;
+      border: 1px solid #e5d6b7;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(35, 54, 43, 0.08);
+    }
+
+    .party-card h2 {
+      color: #7b1725;
+      margin-bottom: 8px;
+    }
+
+    .party-code {
+      display: inline-block;
+      background: #183c2d;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 12px;
+      margin: 12px 0;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #d8c9aa;
+      background: #fffaf0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      color: #183c2d;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #7b1725;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .time-box {
+      background: #f2ead8;
+      padding: 16px 8px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 27px;
+      color: #7b1725;
+    }
+
+    .time-box span {
+      font-size: 12px;
+      color: #68756c;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 35, 26, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(500px, 100%);
+      background: #fffdf7;
+      border-radius: 25px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .modal-box h2 {
+      color: #7b1725;
+      margin-bottom: 18px;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 15px;
+      background: transparent;
+      color: #183c2d;
+      font-size: 25px;
+      padding: 4px 10px;
+    }
+
+    .modal-box > * {
+      margin-bottom: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: #738077;
+      font-size: 14px;
+    }
+
+    .heart {
+      color: #7b1725;
+    }
+
+    @media (max-width: 750px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 25px 18px;
+      }
+
+      .input-row {
+        flex-direction: column;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      header {
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Snow -->
+  <div class="snow">
+    <span>❄</span>
+    <span>❄</span>
+    <span>✦</span>
+    <span>❄</span>
+    <span>✦</span>
+    <span>❄</span>
+    <span>❄</span>
+  </div>
+
+  <header>
+    <div class="bells">🔔 🎄 🎁</div>
+
+    <h1>Your Secret Santa</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+      A little Christmas magic, a little mystery,
+      and a whole lot of surprises. ✨
+    </p>
+  </header>
+
+  <main>
+
+    <!-- Main welcome -->
+    <section class="hero-card">
+
+      <h2>Make this Christmas a little more secret 🎁</h2>
+
+      <p>
+        Create your own Secret Santa party, invite your friends with one
+        simple link, make wishlists, and find out who you're gifting to.
+      </p>
+
+      <div class="buttons">
+        <button class="primary" onclick="openCreate()">
+          🎄 Create a Party
+        </button>
+
+        <button class="secondary" onclick="openJoin()">
+          🎁 Join a Party
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- Features -->
+    <section class="section-grid">
+
+      <div class="feature">
+        <div class="icon">🔐</div>
+        <h3>Keep it Secret</h3>
+        <p>
+          Your Secret Santa assignment is meant for your eyes only.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">💌</div>
+        <h3>Secret Letters</h3>
+        <p>
+          Send anonymous messages and little surprises to your friends.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">🎁</div>
+        <h3>Wishlists</h3>
+        <p>
+          Add things you would love to receive without revealing your Santa.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- Party area -->
+    <section id="partySection" class="party-section">
+
+      <div class="party-card">
+
+        <h2>🎄 Your Secret Santa Party</h2>
+
+        <p>
+          Share the party link with everyone joining.
+        </p>
+
+        <div id="partyCode" class="party-code">
+          ------
+        </div>
+
+        <div class="buttons">
+          <button class="gold" onclick="copyPartyLink()">
+            🔗 Copy Party Link
+          </button>
+
+          <button class="outline" onclick="shareParty()">
+            📤 Share
+          </button>
+        </div>
+
+
+        <!-- Countdown -->
+        <div class="countdown">
+
+          <div class="time-box">
+            <strong id="days">00</strong>
+            <span>DAYS</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+          </div>
+
+        </div>
+
+
+        <!-- Join name -->
+        <div id="nameArea">
+
+          <h3>Who's joining? 🎅</h3>
+
+          <div class="input-row">
+
+            <input
+              id="nameInput"
+              type="text"
+              placeholder="Enter your name"
+              maxlength="30"
+            >
+
+            <button class="primary" onclick="joinParty()">
+              Join
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Wishlist -->
+        <div style="margin-top:30px">
+
+          <h3>🎁 My Wishlist</h3>
+
+          <textarea
+            id="wishlist"
+            placeholder="Write a few things you'd love to receive..."
+          ></textarea>
+
+          <button
+            class="secondary"
+            onclick="saveWishlist()"
+            style="margin-top:10px"
+          >
+            Save Wishlist
+          </button>
+
+        </div>
+
+
+        <!-- Letterbox -->
+        <div style="margin-top:30px">
+
+          <h3>💌 Anonymous Letterbox</h3>
+
+          <textarea
+            id="letter"
+            placeholder="Write a secret message..."
+          ></textarea>
+
+          <button
+            class="primary"
+            onclick="sendLetter()"
+            style="margin-top:10px"
+          >
+            Send Secret Letter
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+    Made with <span class="heart">♥</span> and Christmas magic 🎄
+    <br>
+    Your Secret Santa
+  </footer>
+
+
+  <!-- Create modal -->
+  <div id="createModal" class="modal">
+
+    <div class="modal-box">
+
+      <button class="close" onclick="closeModals()">×</button>
+
+      <h2>🎄 Create your party</h2>
+
+      <input
+        id="partyName"
+        type="text"
+        placeholder="Party name"
+        maxlength="40"
+      >
+
+      <input
+        id="creatorName"
+        type="text"
+        placeholder="Your name"
+        maxlength="30"
+      >
+
+      <button class="primary" onclick="createParty()">
+        Create Secret Santa 🎁
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Join modal -->
+  <div id="joinModal" class="modal">
+
+    <div class="modal-box">
+
+      <button class="close" onclick="closeModals()">×</button>
+
+      <h2>🎁 Join a party</h2>
+
+      <input
+        id="joinCode"
+        type="text"
+        placeholder="Enter party code"
+        maxlength="20"
+      >
+
+      <input
+        id="joinName"
+        type="text"
+        placeholder="Your name"
+        maxlength="30"
+      >
+
+      <button class="secondary" onclick="joinExistingParty()">
+        Join Party
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* -----------------------------
+       PARTY SETUP
+    ----------------------------- */
+
+    let currentParty = null;
+
+    function generateCode() {
+
+      const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+      let code = "";
+
+      for (let i = 0; i < 6; i++) {
+        code += characters.charAt(
+          Math.floor(Math.random() * characters.length)
+        );
+      }
+
+      return code;
+    }
+
+
+    function openCreate() {
+      document.getElementById("createModal")
+        .classList.add("active");
+    }
+
+
+    function openJoin() {
+      document.getElementById("joinModal")
+        .classList.add("active");
+    }
+
+
+    function closeModals() {
+      document.getElementById("createModal")
+        .classList.remove("active");
+
+      document.getElementById("joinModal")
+        .classList.remove("active");
+    }
+
+
+    function createParty() {
+
+      const partyName =
+        document.getElementById("partyName").value.trim();
+
+      const creatorName =
+        document.getElementById("creatorName").value.trim();
+
+      if (!partyName || !creatorName) {
+        alert("Please enter both your party name and your name.");
+        return;
+      }
+
+      const code = generateCode();
+
+      currentParty = {
+        code: code,
+        name: partyName,
+        creator: creatorName,
+        created: Date.now()
+      };
+
+      localStorage.setItem(
+        "secretSantaParty",
+        JSON.stringify(currentParty)
+      );
+
+      closeModals();
+
+      showParty();
+
+      alert(
+        "Your Secret Santa party has been created! 🎄"
+      );
+    }
+
+
+    function joinExistingParty() {
+
+      const code =
+        document.getElementById("joinCode")
+          .value.trim()
+          .toUpperCase();
+
+      const name =
+        document.getElementById("joinName")
+          .value.trim();
+
+      if (!code || !name) {
+        alert("Please enter the party code and your name.");
+        return;
+      }
+
+      currentParty = {
+        code: code,
+        name: "Secret Santa Party",
+        creator: "",
+        member: name
+      };
+
+      localStorage.setItem(
+        "secretSantaParty",
+        JSON.stringify(currentParty)
+      );
+
+      closeModals();
+
+      showParty();
+
+      alert("You joined the party! 🎁");
+    }
+
+
+    function joinParty() {
+
+      const name =
+        document.getElementById("nameInput")
+          .value.trim();
+
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+
+      currentParty.member = name;
+
+      localStorage.setItem(
+        "secretSantaParty",
+        JSON.stringify(currentParty)
+      );
+
+      alert(
+        `Welcome to the party, ${name}! 🎄`
+      );
+    }
+
+
+    function showParty() {
+
+      if (!currentParty) return;
+
+      document.getElementById("partySection")
+        .style.display = "block";
+
+      document.getElementById("partyCode")
+        .textContent = currentParty.code;
+
+      document.getElementById("partySection")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+    }
+
+
+    /* -----------------------------
+       COPY / SHARE
+    ----------------------------- */
+
+    function getPartyLink() {
+
+      const base =
+        window.location.origin +
+        window.location.pathname;
+
+      return base +
+        "?party=" +
+        encodeURIComponent(currentParty.code);
+    }
+
+
+    async function copyPartyLink() {
+
+      if (!currentParty) return;
+
+      const link = getPartyLink();
+
+      try {
+
+        await navigator.clipboard.writeText(link);
+
+        alert("Party link copied! 🔗");
+
+      } catch {
+
+        prompt(
+          "Copy your Secret Santa link:",
+          link
+        );
+
+      }
+    }
+
+
+    async function shareParty() {
+
+      if (!currentParty) return;
+
+      const link = getPartyLink();
+
+      if (navigator.share) {
+
+        try {
+
+          await navigator.share({
+            title: "Your Secret Santa 🎄",
+            text: "Join my Secret Santa party!",
+            url: link
+          });
+
+        } catch {
+
+          // User cancelled sharing.
+
+        }
+
+      } else {
+
+        await copyPartyLink();
+
+      }
+    }
+
+
+    /* -----------------------------
+       WISHLIST
+    ----------------------------- */
+
+    function saveWishlist() {
+
+      const wishlist =
+        document.getElementById("wishlist").value;
+
+      localStorage.setItem(
+        "secretSantaWishlist",
+        wishlist
+      );
+
+      alert("Wishlist saved! 🎁");
+    }
+
+
+    function loadWishlist() {
+
+      const wishlist =
+        localStorage.getItem(
+          "secretSantaWishlist"
+        );
+
+      if (wishlist) {
+
+        document.getElementById("wishlist")
+          .value = wishlist;
+
+      }
+    }
+
+
+    /* -----------------------------
+       SECRET LETTER
+    ----------------------------- */
+
+    function sendLetter() {
+
+      const letter =
+        document.getElementById("letter")
+          .value.trim();
+
+      if (!letter) {
+
+        alert("Write a message first 💌");
+        return;
+
+      }
+
+      /*
+        The message is currently stored locally.
+        A shared online database can be connected
+        here so letters work across different devices.
+      */
+
+      const letters =
+        JSON.parse(
+          localStorage.getItem("secretSantaLetters")
+          || "[]"
+        );
+
+      letters.push({
+        message: letter,
+        time: Date.now()
+      });
+
+      localStorage.setItem(
+        "secretSantaLetters",
+        JSON.stringify(letters)
+      );
+
+      document.getElementById("letter")
+        .value = "";
+
+      alert("Your secret letter has been sent! 💌");
+    }
+
+
+    /* -----------------------------
+       CHRISTMAS COUNTDOWN
+    ----------------------------- */
+
+    function updateCountdown() {
+
+      const now = new Date();
+
+      let year = now.getFullYear();
+
+      let christmas =
+        new Date(year, 11, 25, 0, 0, 0);
+
+      if (now > christmas) {
+        christmas =
+          new Date(year + 1, 11, 25, 0, 0, 0);
+      }
+
+      const difference =
+        christmas.getTime() - now.getTime();
+
+      const days =
+        Math.floor(
+          difference /
+          (1000 * 60 * 60 * 24)
+        );
+
+      const hours =
+        Math.floor(
+          (difference /
+            (1000 * 60 * 60)) % 24
+        );
+
+      const minutes =
+        Math.floor(
+          (difference /
+            (1000 * 60)) % 60
+        );
+
+      const seconds =
+        Math.floor(
+          (difference / 1000) % 60
+        );
+
+      document.getElementById("days")
+        .textContent = String(days)
+        .padStart(2, "0");
+
+      document.getElementById("hours")
+        .textContent = String(hours)
+        .padStart(2, "0");
+
+      document.getElementById("minutes")
+        .textContent = String(minutes)
+        .padStart(2, "0");
+
+      document.getElementById("seconds")
+        .textContent = String(seconds)
+        .padStart(2, "0");
+    }
+
+
+    /* -----------------------------
+       LOAD PARTY FROM URL
+    ----------------------------- */
+
+    function loadPartyFromURL() {
+
+      const params =
+        new URLSearchParams(
+          window.location.search
+        );
+
+      const code =
+        params.get("party");
+
+      if (code) {
+
+        currentParty = {
+          code: code.toUpperCase(),
+          name: "Secret Santa Party"
+        };
+
+        showParty();
+      }
+    }
+
+
+    /* -----------------------------
+       START
+    ----------------------------- */
+
+    window.addEventListener(
+      "DOMContentLoaded",
+      () => {
+
+        const savedParty =
+          localStorage.getItem(
+            "secretSantaParty"
+          );
+
+        if (savedParty) {
+
+          try {
+
+            currentParty =
+              JSON.parse(savedParty);
+
+            showParty();
+
+          } catch {
+
+            localStorage.removeItem(
+              "secretSantaParty"
+            );
+
+          }
+        }
+
+        loadWishlist();
+        loadPartyFromURL();
+        updateCountdown();
+
+        setInterval(
+          updateCountdown,
+          1000
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
