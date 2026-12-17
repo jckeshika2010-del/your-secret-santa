@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Secret Santa 🎄</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎄 Your Secret Santa 🎁</h1>
+
+        <p class="subtitle">
+            Make your Secret Santa exchange more fun!
+        </p>
+
+        <div class="card">
+
+            <h2>🎅 Create Your Secret Santa</h2>
+
+            <p>
+                Enter your name and your wishlist to get started.
+            </p>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+            >
+
+            <textarea
+                id="wishlist"
+                placeholder="Write your wishlist..."
+            ></textarea>
+
+            <button onclick="saveWishlist()">
+                ✨ Save My Wishlist
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🎁 Your Secret Santa</h2>
+
+            <p id="result">
+                Your Secret Santa will appear here.
+            </p>
+
+            <button onclick="revealSanta()">
+                🎀 Reveal Secret Santa
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>💌 How It Works</h2>
+
+            <p>1️⃣ Enter your name.</p>
+            <p>2️⃣ Add your wishlist.</p>
+            <p>3️⃣ Share the website with your friends.</p>
+            <p>4️⃣ Find out who your Secret Santa is!</p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
