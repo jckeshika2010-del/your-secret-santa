@@ -19,57 +19,145 @@
             Make your Secret Santa exchange more fun!
         </p>
 
-        <div class="card">
+        <!-- CREATE OR JOIN GAME -->
 
-            <h2>🎅 Create Your Secret Santa</h2>
+        <div class="card" id="startCard">
+
+            <h2>🎅 Start a Game</h2>
+
+            <button onclick="showCreateGame()">
+                ✨ Create a Game
+            </button>
+
+            <button onclick="showJoinGame()">
+                🎁 Join a Game
+            </button>
+
+        </div>
+
+
+        <!-- CREATE GAME -->
+
+        <div class="card" id="createGameCard" style="display: none;">
+
+            <h2>🎄 Create Your Game</h2>
 
             <p>
-                Enter your name and your wishlist to get started.
+                Enter your name to create a Secret Santa group.
             </p>
 
             <input
                 type="text"
-                id="name"
+                id="hostName"
                 placeholder="Enter your name"
             >
 
-            <textarea
-                id="wishlist"
-                placeholder="Write your wishlist..."
-            ></textarea>
+            <button onclick="createGame()">
+                ✨ Create Game
+            </button>
 
-            <button onclick="saveWishlist()">
-                ✨ Save My Wishlist
+            <p id="createdGameCode"></p>
+
+        </div>
+
+
+        <!-- JOIN GAME -->
+
+        <div class="card" id="joinGameCard" style="display: none;">
+
+            <h2>🎁 Join a Game</h2>
+
+            <input
+                type="text"
+                id="gameCode"
+                placeholder="Enter Game Code"
+            >
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+            >
+
+            <button onclick="joinGame()">
+                🎄 Join Game
             </button>
 
         </div>
 
-        <div class="card">
+
+        <!-- GAME ROOM -->
+
+        <div class="card" id="gameRoom" style="display: none;">
+
+            <h2>🎅 Secret Santa Game</h2>
+
+            <p>
+                Game Code:
+                <strong id="displayGameCode"></strong>
+            </p>
+
+            <h3>👥 Participants</h3>
+
+            <ul id="participantsList">
+            </ul>
+
+            <p id="waitingMessage">
+                Waiting for the host to start the Secret Santa draw...
+            </p>
+
+            <button
+                id="startDrawButton"
+                onclick="startDraw()"
+                style="display: none;"
+            >
+                🎲 Start Secret Santa
+            </button>
+
+        </div>
+
+
+        <!-- PRIVATE SECRET SANTA RESULT -->
+
+        <div class="card" id="resultCard" style="display: none;">
 
             <h2>🎁 Your Secret Santa</h2>
 
-            <p id="result">
-                Your Secret Santa will appear here.
+            <p>
+                Your result is private. Only you can see it. 🔒
             </p>
 
             <button onclick="revealSanta()">
-                🎀 Reveal Secret Santa
+                🎀 Reveal My Secret Santa
             </button>
 
+            <p id="result">
+                Your Secret Santa is hidden.
+            </p>
+
         </div>
+
+
+        <!-- HOW IT WORKS -->
 
         <div class="card">
 
             <h2>💌 How It Works</h2>
 
-            <p>1️⃣ Enter your name.</p>
-            <p>2️⃣ Add your wishlist.</p>
-            <p>3️⃣ Share the website with your friends.</p>
-            <p>4️⃣ Find out who your Secret Santa is!</p>
+            <p>1️⃣ Create a game or join one using a game code.</p>
+
+            <p>2️⃣ Everyone in your group joins the same game.</p>
+
+            <p>3️⃣ The host starts the Secret Santa draw.</p>
+
+            <p>4️⃣ Everyone gets one unique person.</p>
+
+            <p>5️⃣ Each person can see only their own result. 🔒</p>
 
         </div>
 
     </div>
+
 
     <script src="script.js"></script>
 
